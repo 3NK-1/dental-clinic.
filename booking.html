@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - عيادة سمايل دينتال</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- زر الواتساب -->
+    <a href="https://wa.me/966501234567" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- زر تبديل الوضع الليلي -->
+    <button id="darkModeToggle" class="dark-mode-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="شعار عيادة سمايل دينتال">
+                <h1>عيادة سمايل دينتال</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="team.html">فريق العمل</a></li>
+                    <li><a href="gallery.html">معرض الصور</a></li>
+                    <li><a href="booking.html" class="active">حجز موعد</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بانر الصفحة الداخلية -->
+    <section class="page-banner">
+        <div class="container">
+            <h2>حجز موعد</h2>
+            <p>يمكنك حجز موعدك بسهولة من خلال تعبئة النموذج التالي</p>
+        </div>
+    </section>
+
+    <!-- نموذج الحجز -->
+    <section class="booking-form">
+        <div class="container">
+            <div class="form-container">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني (اختياري)</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">الخدمة المطلوبة</label>
+                        <select id="service" name="service" required>
+                            <option value="">اختر الخدمة</option>
+                            <option value="تنظيف الأسنان">تنظيف الأسنان</option>
+                            <option value="تقويم الأسنان">تقويم الأسنان</option>
+                            <option value="تبييض الأسنان">تبييض الأسنان</option>
+                            <option value="خلع الأسنان">خلع الأسنان</option>
+                            <option value="زراعة الأسنان">زراعة الأسنان</option>
+                            <option value="فحص عام">فحص عام</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor">الطبيب المفضل (اختياري)</label>
+                        <select id="doctor" name="doctor">
+                            <option value="">لا توجد تفضيلات</option>
+                            <option value="د. أحمد محمد">د. أحمد محمد</option>
+                            <option value="د. سارة عبدالله">د. سارة عبدالله</option>
+                            <option value="د. خالد سعيد">د. خالد سعيد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">التاريخ</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">الوقت</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn">إرسال طلب الحجز</button>
+                </form>
+                <div id="confirmationMessage" class="confirmation-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>تم استلام طلبك بنجاح</h3>
+                    <p>شكرًا لك على حجز موعد معنا، سوف نتصل بك قريبًا لتأكيد الموعد.</p>
+                    <p>رقم طلبك: <span id="bookingNumber"></span></p>
+                    <a href="index.html" class="btn">العودة للرئيسية</a>
+                </div>
+            </div>
+            <div class="booking-info">
+                <h3>معلومات الحجز</h3>
+                <ul>
+                    <li><i class="fas fa-clock"></i> <strong>ساعات العمل:</strong> من السبت إلى الخميس 9 ص - 9 م</li>
+                    <li><i class="fas fa-calendar-check"></i> <strong>المواعيد:</strong> يفضل الحجز المسبق لتجنب الانتظار</li>
+                    <li><i class="fas fa-exclamation-circle"></i> <strong>إلغاء الموعد:</strong> يرجى إبلاغنا قبل 24 ساعة على الأقل</li>
+                    <li><i class="fas fa-phone"></i> <strong>للاستفسار:</strong> 0112345678 أو عبر الواتساب</li>
+                </ul>
+                <div class="emergency-contact">
+                    <h4>للحالات الطارئة:</h4>
+                    <p><i class="fas fa-phone-volume"></i> 0501234567 (متاح 24 ساعة)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>عن العيادة</h3>
+                    <p>عيادة سمايل دينتال تقدم خدمات طب الأسنان بجودة عالية وباستخدام أحدث التقنيات الطبية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="services.html">الخدمات</a></li>
+                        <li><a href="team.html">فريق العمل</a></li>
+                        <li><a href="gallery.html">معرض الصور</a></li>
+                        <li><a href="booking.html">حجز موعد</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>ساعات العمل</h3>
+                    <ul>
+                        <li>السبت - الخميس: 9 ص - 9 م</li>
+                        <li>الجمعة: 4 م - 9 م</li>
+                        <li>العطل الرسمية: مغلق</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، حي الصحافة، شارع الملك فهد</li>
+                        <li><i class="fas fa-phone"></i> 0112345678</li>
+                        <li><i class="fas fa-mobile-alt"></i> 0501234567</li>
+                        <li><i class="fas fa-envelope"></i> info@smiledental.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; عيادة سمايل دينتال 2023</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
